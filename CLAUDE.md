@@ -286,8 +286,8 @@ naming question here is a lookup against three clauses:
    the stored contract in a saved workflow *and* the tool grammar an agent
    reads (`usableAsTool` surfaces values, not labels).
 2. **DISPLAY labels go to whichever word wins on host enforcement or audience
-   clarity.** "Deploy" because it is the platform's own title for the act
-   (`UPLOAD_TOOL_TITLE` is "Deploy Static Site"); "List" because it is the
+   clarity.** "Upload" because it is what a person calls the act (CANON.md
+   §6; the MCP's `UPLOAD_TOOL_TITLE` is "Upload HTML"); "List" because it is the
    platform's verb and the community ruleset carries no get-many rule (adopt
    "Get Many" as display-only if n8n ever enforces it). "Whoami" follows its
    verb, since no platform title pulls the other way.
