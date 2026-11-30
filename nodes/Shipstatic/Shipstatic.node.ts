@@ -839,7 +839,7 @@ export class Shipstatic implements INodeType {
     group: ['output'],
     version: 1,
     subtitle: '={{$parameter["resource"] + ": " + $parameter["operation"]}}',
-    description: 'Deploy static sites and HTML pages to a live URL — free, no account needed',
+    description: 'Upload your HTML and get a link to share. Free, no account needed.',
     defaults: {
       name: 'ShipStatic',
     },
@@ -889,20 +889,6 @@ export class Shipstatic implements INodeType {
             action: 'Delete a deployment',
           },
           {
-            // VALUE is the platform's resource verb (`ship.deployments.upload()`,
-            // `ship deployments upload`, the MCP's `deployments_upload`); the
-            // LABEL is the platform's own title for the same act
-            // (`UPLOAD_TOOL_TITLE` = "Deploy Static Site", and the SDK ships
-            // `ship.deploy()` as the convenience alias). Each platform word in
-            // its platform role — and because `usableAsTool` surfaces VALUES to
-            // agents, the tool grammar now matches the MCP suffix exactly.
-            name: 'Deploy',
-            value: 'upload',
-            description:
-              'Publish files and get a live URL. The files need an index.html at the top, the page visitors see first. Without credentials, the response includes a claim URL — show both to the user. To make the site private, set Password under Options.',
-            action: 'Deploy a site',
-          },
-          {
             name: 'Get',
             value: 'get',
             description:
@@ -921,6 +907,19 @@ export class Shipstatic implements INodeType {
             value: 'set',
             description: 'Update labels on a deployment. Replaces all existing labels.',
             action: 'Set deployment labels',
+          },
+          {
+            // VALUE is the platform's resource verb (`ship.deployments.upload()`,
+            // `ship deployments upload`, the MCP's `deployments_upload`); the
+            // LABEL is what a person calls the act (CANON.md §6: a person
+            // uploads; the MCP's `UPLOAD_TOOL_TITLE` is "Upload HTML"). Each platform word in
+            // its platform role — and because `usableAsTool` surfaces VALUES to
+            // agents, the tool grammar now matches the MCP suffix exactly.
+            name: 'Upload',
+            value: 'upload',
+            description:
+              'Publish files and get a live URL. The files need an index.html at the top, the page visitors see first. Without credentials, the response includes a claim URL — show both to the user. To make the site private, set Password under Options.',
+            action: 'Upload HTML',
           },
         ],
         default: 'upload',

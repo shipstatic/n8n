@@ -365,7 +365,7 @@ describe('operation catalogue', () => {
       '`remove` →\n   `delete`',
       '`upload`',
       '`whoami`',
-      'Re-select your Deploy input mode',
+      'Re-select your Upload input mode',
       'Keyless deploys changed',
     ]) {
       expect(README).toContain(clause);

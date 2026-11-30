@@ -1,6 +1,6 @@
 # n8n-nodes-shipstatic
 
-n8n community node for [ShipStatic](https://shipstatic.com). Deploy static websites, landing pages, and prototypes instantly from n8n workflows. Free, no account needed.
+n8n community node for [ShipStatic](https://shipstatic.com). Upload your HTML from n8n workflows and get a link to share. Free, no account needed.
 
 ## Try it in seconds, no account needed
 
@@ -22,7 +22,7 @@ Restart n8n after installing.
 
 Then add a **ShipStatic** node to your workflow. No credentials to configure.
 
-Set Resource to **Deployment**, Operation to **Deploy**, then pick where the
+Set Resource to **Deployment**, Operation to **Upload**, then pick where the
 files come from with **Input**:
 
 **Binary Files** (default): the workflow-native path.
@@ -58,9 +58,9 @@ Content is plain text by default. For binary files (images, fonts),
 add `"encoding": "base64"` to that entry and pass base64 bytes. Paths are used
 exactly as written, so this mode never rewrites them.
 
-That's all: no token, no sign-up, no configuration. You get back a link you can share right away, and a claim link. The site stays up for 3 days, and opening the claim link keeps it for good.
+That's all: no token, no sign-up, no configuration. You get back a link you can share right away, and a claim link. The link works for 3 days, and opening the claim link keeps it for good.
 
-Want it private? Add a **Password** under the Deploy operation's Options (6–128 characters; spaces count). It's ShipStatic's built-in password protection: visitors have to type the password before they see anything, on the site's link and on any custom domain pointing at it.
+Want it private? Add a **Password** under the Upload operation's Options (6–128 characters; spaces count). It's ShipStatic's built-in password protection: visitors have to type the password before they see anything, on the site's link and on any custom domain pointing at it.
 
 ### Single-page apps just work
 
@@ -128,7 +128,7 @@ dropdowns page the same way as you scroll them.
 | Operation  | Description                                                                                            |
 | ---------- | ------------------------------------------------------------------------------------------------------ |
 | **Delete** | Delete a deployment and all its files; the response reports the deletion state |
-| **Deploy** | Publish files and get a live URL instantly                                                             |
+| **Upload** | Publish files and get a live URL instantly                                                             |
 | **Get**    | Get deployment details including URL, status, file count, size, labels, and password protection state |
 | **List**   | List all deployments with their URLs, status, labels, and password protection state                   |
 | **Set**    | Update labels on a deployment (replaces all existing labels)                                           |
@@ -166,7 +166,7 @@ back as n8n 1.85, but 2.x is what it is tested against and what n8n Cloud runs.
 
 ### Publish and connect a custom domain
 
-1. **ShipStatic** > Deployment: Deploy (get the deployment ID)
+1. **ShipStatic** > Deployment: Upload (get the deployment ID)
 2. **ShipStatic** > Domain: Set (link your domain to the deployment)
 3. **ShipStatic** > Domain: Records (get the records to configure)
 4. Configure DNS with your provider
@@ -174,7 +174,7 @@ back as n8n 1.85, but 2.x is what it is tested against and what n8n Cloud runs.
 
 ### Scheduled redeployment
 
-Use an n8n **Schedule Trigger** to redeploy a site on a recurring basis, useful for sites that pull content from external sources.
+Use an n8n **Schedule Trigger** to publish a site again on a recurring basis, useful for sites that pull content from external sources.
 
 ## Picking deployments and domains
 
@@ -188,7 +188,7 @@ You can also switch any field to **Expression** mode to use values from upstream
 ## AI agent support
 
 This node works as a tool in n8n's AI Agent workflows (`usableAsTool: true`).
-Connect it to an AI agent and let it deploy sites, manage domains, and check
+Connect it to an AI agent and let it publish sites, manage domains, and check
 deployment status as part of a conversation.
 
 **Use Files (JSON) for agent deploys.** An agent fills a node's *parameters*;
@@ -227,7 +227,7 @@ changes four things in saved workflows:
    `delete`, Deploy's identifier → `upload` (the label is still "Deploy"), and
    Account's → `whoami`. A workflow carrying a retired identifier fails loudly
    rather than doing something unexpected.
-3. **Re-select your Deploy input mode.** The Binary File toggle became the
+3. **Re-select your Upload input mode.** The Binary File toggle became the
    **Input** selector (Binary Files / Text Content / Files (JSON)). Workflows
    that used the toggle in its OFF position (text content) do not carry over
    and will default to Binary Files.
