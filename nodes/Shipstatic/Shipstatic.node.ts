@@ -1260,7 +1260,7 @@ export class Shipstatic implements INodeType {
             type: 'boolean',
             default: true,
             description:
-              'Whether ShipStatic detects a single-page app (React, Vue, Svelte…) and adds the routing config it needs, so deep links resolve instead of 404ing. Matches what the CLI and the AI-agent integrations do. Turn it off, or include your own routing config among the deployed files, to take control.',
+              'Whether ShipStatic detects a single-page app (React, Vue, Svelte…) and adds the rewrite it needs, so deep links resolve instead of 404ing. Matches what the CLI and the AI-agent integrations do. Turn it off, or include your own settings file among the deployed files, to take control.',
           },
           {
             displayName: 'TTL',

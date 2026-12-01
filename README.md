@@ -65,7 +65,7 @@ Want it private? Add a **Password** under the Upload operation's Options (6–12
 ### Single-page apps just work
 
 Deploying a React, Vue or Svelte build? ShipStatic detects it and adds the
-routing config the site needs, so `/about` resolves to your app instead of
+rewrite the site needs, so `/about` resolves to your app instead of
 returning 404. It is on by default and does nothing to sites that are not single-page
 apps.
 
