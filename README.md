@@ -71,7 +71,9 @@ apps.
 
 Two ways to take control: turn **Single-Page App Routing** off under Options, or
 include your own `ship.json` among the deployed files: the node never
-overwrites one you shipped yourself.
+overwrites one you shipped yourself. It can start with
+`"$schema": "https://docs.shipstatic.com/ship.schema.json"`, which lists every
+setting.
 
 ## Keep your sites with a free account
 
