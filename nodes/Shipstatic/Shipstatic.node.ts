@@ -912,14 +912,15 @@ export class Shipstatic implements INodeType {
             // VALUE is the platform's resource verb (`ship.deployments.upload()`,
             // `ship deployments upload`, the MCP's `deployments_upload`); the
             // LABEL is what a person calls the act (CANON.md §6: a person
-            // uploads; the MCP's `UPLOAD_TOOL_TITLE` is "Upload HTML"). Each platform word in
+            // uploads), and the action names the primitive as its siblings do
+            // (the MCP's `UPLOAD_TOOL_TITLE` is "Upload Deployment"). Each platform word in
             // its platform role — and because `usableAsTool` surfaces VALUES to
             // agents, the tool grammar now matches the MCP suffix exactly.
             name: 'Upload',
             value: 'upload',
             description:
               'Publish files and get a live URL. The files need an index.html at the top, the page visitors see first. Without credentials, the response includes a claim URL — show both to the user. To make the site private, set Password under Options.',
-            action: 'Upload HTML',
+            action: 'Upload a deployment',
           },
         ],
         default: 'upload',

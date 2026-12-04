@@ -287,7 +287,9 @@ naming question here is a lookup against three clauses:
    reads (`usableAsTool` surfaces values, not labels).
 2. **DISPLAY labels go to whichever word wins on host enforcement or audience
    clarity.** "Upload" because it is what a person calls the act (CANON.md
-   §6; the MCP's `UPLOAD_TOOL_TITLE` is "Upload HTML"); "List" because it is the
+   §6), and its action "Upload a deployment" names the primitive as every
+   sibling action does (the MCP's `UPLOAD_TOOL_TITLE` is "Upload
+   Deployment"); "List" because it is the
    platform's verb and the community ruleset carries no get-many rule (adopt
    "Get Many" as display-only if n8n ever enforces it). "Whoami" follows its
    verb, since no platform title pulls the other way.
